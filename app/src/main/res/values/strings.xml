@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">ScanLite</string>
+    <string name="tab_scanner">Scan</string>
+    <string name="tab_history">Riwayat</string>
+    <string name="scan_guide_hint">Arahkan kamera ke QR Code atau Barcode</string>
+    <string name="action_copy_text">Salin Teks</string>
+    <string name="action_open_link">Buka Link</string>
+    <string name="action_scan_again">Scan Lagi</string>
+    <string name="action_gallery">Galeri</string>
+    <string name="action_flash_on">Nyalakan Senter</string>
+    <string name="action_flash_off">Matikan Senter</string>
+    <string name="action_export_csv">Ekspor CSV</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_delete_all">Hapus Semua</string>
+    <string name="copied_to_clipboard">Teks berhasil disalin</string>
+    <string name="no_barcode_found">Tidak ditemukan QR Code atau Barcode pada gambar</string>
+    <string name="camera_permission_title">Izin Kamera Diperlukan</string>
+    <string name="camera_permission_desc">ScanLite membutuhkan akses kamera untuk memindai QR Code dan Barcode secara langsung.</string>
+    <string name="grant_permission">Izinkan Kamera</string>
+    <string name="open_settings">Buka Pengaturan</string>
+    <string name="history_empty_title">Belum Ada Riwayat Scan</string>
+    <string name="history_empty_desc">Hasil pemindaian QR Code atau Barcode akan tersimpan otomatis di sini.</string>
+</resources>
