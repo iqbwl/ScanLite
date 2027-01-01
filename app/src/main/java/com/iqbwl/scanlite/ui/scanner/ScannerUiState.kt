@@ -1,5 +1,6 @@
 package com.iqbwl.scanlite.ui.scanner
 
+import androidx.annotation.StringRes
 import com.iqbwl.scanlite.data.local.ScanHistoryEntity
 
 data class ScannerUiState(
@@ -7,7 +8,7 @@ data class ScannerUiState(
     val isFlashEnabled: Boolean = false,
     val hasFlashUnit: Boolean = false,
     val isScanningGallery: Boolean = false,
-    val snackbarMessage: String? = null
+    @StringRes val snackbarMessageRes: Int? = null
 ) {
     val isCameraAnalysisPaused: Boolean
         get() = detectedScan != null || isScanningGallery

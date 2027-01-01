@@ -1,0 +1,87 @@
+<resources>
+    <string name="app_name">ScanLite</string>
+
+    <!-- Navigation -->
+    <string name="tab_scanner">Scan</string>
+    <string name="tab_history">Riwayat</string>
+
+    <!-- Quick Settings Tile -->
+    <string name="qs_tile_label">ScanLite</string>
+    <string name="qs_tile_subtitle">Pindai QR / Barcode</string>
+
+    <!-- Scanner Screen -->
+    <string name="scan_guide_hint">Arahkan kamera ke QR Code atau Barcode</string>
+    <string name="action_flash">Senter</string>
+    <string name="action_flash_on">Senter Nyala</string>
+    <string name="action_flash_turn_on">Nyalakan Senter</string>
+    <string name="action_flash_turn_off">Matikan Senter</string>
+    <string name="action_gallery">Galeri</string>
+    <string name="action_gallery_desc">Ambil gambar dari galeri</string>
+    <string name="scanning_gallery_progress">Memindai gambar…</string>
+    <string name="camera_error_message">Gagal membuka kamera. Pastikan kamera tidak sedang digunakan aplikasi lain.</string>
+    <string name="no_flash_unit">Perangkat ini tidak memiliki lampu senter.</string>
+    <string name="no_barcode_found">Tidak ditemukan QR Code atau Barcode pada gambar yang dipilih.</string>
+    <string name="gallery_scan_failed">Gagal memproses gambar dari galeri.</string>
+    <string name="save_scan_failed">Gagal menyimpan hasil pemindaian.</string>
+
+    <!-- Camera Permission -->
+    <string name="camera_permission_title">Izin Kamera Diperlukan</string>
+    <string name="camera_permission_desc">ScanLite membutuhkan akses kamera untuk memindai QR Code dan Barcode secara langsung. Anda juga tetap bisa memindai gambar dari galeri.</string>
+    <string name="grant_permission">Izinkan Kamera</string>
+    <string name="scan_from_gallery">Scan dari Galeri</string>
+    <string name="open_settings">Buka Pengaturan Aplikasi</string>
+
+    <!-- Result Bottom Sheet -->
+    <string name="scan_result_title">Hasil Pemindaian</string>
+    <string name="badge_valid_url">URL Valid</string>
+    <string name="badge_url_short">URL</string>
+    <string name="action_copy_text">Salin Teks</string>
+    <string name="action_open_link">Buka Link</string>
+    <string name="action_scan_again">Scan Lagi</string>
+    <string name="action_close">Tutup</string>
+    <string name="copied_to_clipboard">Teks berhasil disalin</string>
+    <string name="no_browser_found">Tidak ditemukan aplikasi browser untuk membuka link</string>
+
+    <!-- History Screen -->
+    <string name="history_title">Riwayat Scan</string>
+    <string name="history_saved_count">%1$d item tersimpan</string>
+    <string name="history_search_placeholder">Cari teks atau format barcode…</string>
+    <string name="history_clear_search">Bersihkan pencarian</string>
+    <string name="history_no_matches">Tidak ada riwayat yang cocok dengan \"%1$s\"</string>
+    <string name="history_empty_title">Belum Ada Riwayat Scan</string>
+    <string name="history_empty_desc">Hasil pemindaian QR Code atau Barcode dari kamera maupun galeri akan otomatis tersimpan di sini.</string>
+    <string name="action_export_csv">Ekspor CSV</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_delete_all">Hapus Semua</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_undo">Urungkan</string>
+    <string name="history_item_deleted">Riwayat dihapus</string>
+    <string name="history_all_deleted">Semua riwayat scan telah dihapus</string>
+    <string name="delete_all_dialog_title">Hapus Semua Riwayat?</string>
+    <string name="delete_all_dialog_message">Seluruh %1$d data riwayat pemindaian akan dihapus permanen dari perangkat ini.</string>
+
+    <!-- CSV Export -->
+    <string name="export_empty_message">Belum ada riwayat untuk diekspor</string>
+    <string name="export_dialog_title">Ekspor Riwayat ke CSV</string>
+    <string name="export_dialog_message">Pilih cara mengekspor %1$d data riwayat scan dalam format CSV:</string>
+    <string name="export_save_device">Simpan ke Perangkat</string>
+    <string name="export_share_file">Bagikan File CSV</string>
+    <string name="export_success">Berhasil mengekspor %1$d riwayat ke CSV</string>
+    <string name="export_save_failed">Gagal menyimpan file CSV</string>
+    <string name="export_share_failed">Gagal menyiapkan file CSV untuk dibagikan</string>
+    <string name="share_csv_subject">Riwayat Scan ScanLite</string>
+    <string name="share_csv_chooser">Bagikan File CSV</string>
+
+    <!-- Language & Quick Settings Options -->
+    <string name="settings_title">Bahasa &amp; Pintasan</string>
+    <string name="settings_content_desc">Pengaturan bahasa dan pintasan Quick Settings</string>
+    <string name="language_section_title">Bahasa Aplikasi</string>
+    <string name="language_english">English</string>
+    <string name="language_indonesian">Bahasa Indonesia</string>
+    <string name="qs_section_title">Pintasan Panel Quick Settings</string>
+    <string name="qs_section_desc">Tambahkan ScanLite ke panel toolbar notifikasi agar bisa langsung scan dengan satu ketukan dari layar mana saja.</string>
+    <string name="qs_add_tile_button">Tambahkan ke Panel Toolbar</string>
+    <string name="qs_tile_added">ScanLite ditambahkan ke panel Quick Settings</string>
+    <string name="qs_tile_already_added">ScanLite sudah terpasang di panel Quick Settings</string>
+    <string name="qs_tile_manual_hint">Tarik panel Quick Settings dari atas layar, ketuk ikon Edit (pensil), lalu seret tile ScanLite ke panel aktif.</string>
+</resources>

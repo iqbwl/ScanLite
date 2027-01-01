@@ -12,15 +12,15 @@ import java.io.IOException
 object CsvExporter {
 
     private const val UTF8_BOM = "\uFEFF"
-    private const val CSV_HEADER = "ID,Format,Konten,URL Valid,Waktu Scan"
+    private const val CSV_HEADER = "ID,Format,Content,Valid URL,Scanned At"
 
     fun defaultFileName(timestampMillis: Long = System.currentTimeMillis()): String {
-        return "ScanLite_Riwayat_${DateTimeFormatterUtil.formatFileTimestamp(timestampMillis)}.csv"
+        return "ScanLite_History_${DateTimeFormatterUtil.formatFileTimestamp(timestampMillis)}.csv"
     }
 
     /**
-     * Menghasilkan string CSV sesuai standar RFC-4180 dengan UTF-8 BOM
-     * agar kompatibel langsung dengan Microsoft Excel dan Google Sheets.
+     * Generates an RFC-4180 compliant CSV string with UTF-8 BOM
+     * for seamless compatibility with Microsoft Excel and Google Sheets.
      */
     fun buildCsvContent(items: List<ScanHistoryEntity>): String {
         val builder = StringBuilder()
@@ -33,7 +33,7 @@ object CsvExporter {
                 item.id.toString(),
                 item.formatName,
                 item.rawValue,
-                if (item.isUrl) "Ya" else "Tidak",
+                if (item.isUrl) "Yes" else "No",
                 DateTimeFormatterUtil.formatCsvTimestamp(item.timestamp)
             )
             builder.append(columns.joinToString(",") { escapeCsvField(it) })
@@ -65,7 +65,7 @@ object CsvExporter {
             context.contentResolver.openOutputStream(uri)?.use { outputStream ->
                 outputStream.write(csvContent.toByteArray(Charsets.UTF_8))
                 outputStream.flush()
-            } ?: throw IOException("Gagal membuka stream tujuan untuk menyimpan file CSV.")
+            } ?: throw IOException("Unable to open output stream for destination CSV file.")
         }
     }
 

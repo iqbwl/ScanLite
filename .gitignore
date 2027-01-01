@@ -18,13 +18,13 @@ release/
 build/
 app/build/
 
-# Pastikan Gradle Wrapper & Version Catalog TIDAK terblokir
+# Keep Gradle Wrapper & Version Catalog tracked
 !gradle/wrapper/gradle-wrapper.jar
 !gradle/wrapper/gradle-wrapper.properties
 !gradlew
 !gradlew.bat
 
-# Local configuration file (SDK path, dll.)
+# Local configuration file (SDK path, etc.)
 local.properties
 
 # Android Studio / IntelliJ IDEA

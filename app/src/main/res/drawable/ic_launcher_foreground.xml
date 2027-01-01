@@ -4,43 +4,63 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Top-left corner bracket -->
+
+    <!-- Scanner corner brackets (within 108dp adaptive icon safe zone) -->
     <path
         android:fillColor="#00000000"
-        android:pathData="M30,42 L30,30 L42,30"
-        android:strokeWidth="5"
+        android:pathData="M28,40 L28,32 Q28,28 32,28 L40,28"
+        android:strokeWidth="3.8"
         android:strokeColor="#FFFFFF"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
-    <!-- Top-right corner bracket -->
     <path
         android:fillColor="#00000000"
-        android:pathData="M66,30 L78,30 L78,42"
-        android:strokeWidth="5"
+        android:pathData="M68,28 L76,28 Q80,28 80,32 L80,40"
+        android:strokeWidth="3.8"
         android:strokeColor="#FFFFFF"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
-    <!-- Bottom-left corner bracket -->
     <path
         android:fillColor="#00000000"
-        android:pathData="M30,66 L30,78 L42,78"
-        android:strokeWidth="5"
+        android:pathData="M28,68 L28,76 Q28,80 32,80 L40,80"
+        android:strokeWidth="3.8"
         android:strokeColor="#FFFFFF"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
-    <!-- Bottom-right corner bracket -->
     <path
         android:fillColor="#00000000"
-        android:pathData="M66,78 L78,78 L78,66"
-        android:strokeWidth="5"
+        android:pathData="M68,80 L76,80 Q80,80 80,76 L80,68"
+        android:strokeWidth="3.8"
         android:strokeColor="#FFFFFF"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
-    <!-- Center scan laser line -->
+
+    <!-- Cute T-Rex Dino silhouette -->
+    <path
+        android:fillColor="#5EEAD4"
+        android:pathData="M53,35 L68,35 Q72,35 72,39 L72,46 Q72,48 69,48 L62,48 L62,50 L68,50 Q69,50 69,52 L69,53 Q69,55 66,55 L58,55 L58,59 L63,59 Q65,59 65,61 Q65,63 63,63 L58,63 L58,67 L55,67 L55,73 Q55,75 53,75 L51,75 Q49,75 49,73 L49,68 L45,68 L45,73 Q45,75 43,75 L41,75 Q39,75 39,73 L39,65 L35,61 Q33,59 33,56 L33,53 Q33,51 35,51 Q37,51 37,53 L37,55 L42,58 L46,53 L49,53 L49,39 Q49,35 53,35 Z" />
+
+    <!-- Dino back spikes -->
+    <path
+        android:fillColor="#2DD4BF"
+        android:pathData="M49,40 L46,42 L49,44 Z M49,46 L46,48 L49,50 Z" />
+
+    <!-- Dino eye -->
+    <path
+        android:fillColor="#042F2E"
+        android:pathData="M56,39.5 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
+
+    <!-- Scanner laser glow -->
+    <path
+        android:fillColor="#99F6E4"
+        android:fillAlpha="0.35"
+        android:pathData="M31,55 L77,55 L77,61 L31,61 Z" />
+
+    <!-- Crisp scanner laser beam -->
     <path
         android:fillColor="#00000000"
-        android:pathData="M34,54 L74,54"
-        android:strokeWidth="4"
-        android:strokeColor="#5EEAD4"
+        android:pathData="M31,58 L77,58"
+        android:strokeWidth="2.8"
+        android:strokeColor="#FFFFFF"
         android:strokeLineCap="round" />
 </vector>

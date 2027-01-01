@@ -25,7 +25,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.iqbwl.scanlite.R
 import com.iqbwl.scanlite.data.local.ScanHistoryEntity
+import com.iqbwl.scanlite.ui.common.LocalAppLanguage
+import com.iqbwl.scanlite.ui.common.localizedString
 import com.iqbwl.scanlite.util.DateTimeFormatterUtil
 
 @Composable
@@ -36,6 +39,8 @@ fun HistoryItemCard(
     onDeleteClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val locale = LocalAppLanguage.current.toLocale()
+
     Card(
         onClick = onClick,
         modifier = modifier.fillMaxWidth(),
@@ -92,7 +97,7 @@ fun HistoryItemCard(
                             color = MaterialTheme.colorScheme.primaryContainer
                         ) {
                             Text(
-                                text = "URL",
+                                text = localizedString(R.string.badge_url_short),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer,
                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
@@ -110,7 +115,7 @@ fun HistoryItemCard(
                 )
 
                 Text(
-                    text = DateTimeFormatterUtil.formatDisplay(item.timestamp),
+                    text = DateTimeFormatterUtil.formatDisplay(item.timestamp, locale),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -120,7 +125,7 @@ fun HistoryItemCard(
                 IconButton(onClick = onCopyClick) {
                     Icon(
                         imageVector = Icons.Rounded.ContentCopy,
-                        contentDescription = "Salin Teks",
+                        contentDescription = localizedString(R.string.action_copy_text),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -128,7 +133,7 @@ fun HistoryItemCard(
                 IconButton(onClick = onDeleteClick) {
                     Icon(
                         imageVector = Icons.Rounded.DeleteOutline,
-                        contentDescription = "Hapus Riwayat",
+                        contentDescription = localizedString(R.string.action_delete),
                         tint = MaterialTheme.colorScheme.error
                     )
                 }

@@ -2,9 +2,11 @@ package com.iqbwl.scanlite.ui.scanner
 
 import android.content.Context
 import android.net.Uri
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.iqbwl.scanlite.R
 import com.iqbwl.scanlite.data.repository.ScanHistoryRepository
 import com.iqbwl.scanlite.scanner.DetectedBarcode
 import com.iqbwl.scanlite.scanner.GalleryBarcodeScanner
@@ -38,7 +40,7 @@ class ScannerViewModel(
             } catch (_: Exception) {
                 isHandlingDetection.set(false)
                 _uiState.update {
-                    it.copy(snackbarMessage = "Gagal menyimpan hasil pemindaian.")
+                    it.copy(snackbarMessageRes = R.string.save_scan_failed)
                 }
             }
         }
@@ -69,7 +71,7 @@ class ScannerViewModel(
                         _uiState.update {
                             it.copy(
                                 isScanningGallery = false,
-                                snackbarMessage = "Tidak ditemukan QR Code atau Barcode pada gambar."
+                                snackbarMessageRes = R.string.no_barcode_found
                             )
                         }
                     }
@@ -78,7 +80,7 @@ class ScannerViewModel(
                     _uiState.update {
                         it.copy(
                             isScanningGallery = false,
-                            snackbarMessage = "Gagal memproses gambar dari galeri."
+                            snackbarMessageRes = R.string.gallery_scan_failed
                         )
                     }
                 }
@@ -93,7 +95,7 @@ class ScannerViewModel(
 
     fun onToggleFlash() {
         if (!_uiState.value.hasFlashUnit) {
-            _uiState.update { it.copy(snackbarMessage = "Perangkat ini tidak memiliki lampu senter.") }
+            _uiState.update { it.copy(snackbarMessageRes = R.string.no_flash_unit) }
             return
         }
         _uiState.update { it.copy(isFlashEnabled = !it.isFlashEnabled) }
@@ -112,12 +114,12 @@ class ScannerViewModel(
         _uiState.update { it.copy(isFlashEnabled = false) }
     }
 
-    fun showMessage(message: String) {
-        _uiState.update { it.copy(snackbarMessage = message) }
+    fun showMessage(@StringRes messageRes: Int) {
+        _uiState.update { it.copy(snackbarMessageRes = messageRes) }
     }
 
     fun onSnackbarShown() {
-        _uiState.update { it.copy(snackbarMessage = null) }
+        _uiState.update { it.copy(snackbarMessageRes = null) }
     }
 
     class Factory(

@@ -36,7 +36,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.iqbwl.scanlite.R
 import com.iqbwl.scanlite.data.local.ScanHistoryEntity
+import com.iqbwl.scanlite.ui.common.LocalAppLanguage
+import com.iqbwl.scanlite.ui.common.localizedString
 import com.iqbwl.scanlite.util.DateTimeFormatterUtil
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -46,9 +49,10 @@ fun ScanResultBottomSheet(
     onDismiss: () -> Unit,
     onCopyText: (String) -> Unit,
     onOpenLink: (String) -> Unit,
-    dismissButtonLabel: String = "Scan Lagi"
+    dismissButtonLabel: String = localizedString(R.string.action_scan_again)
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val locale = LocalAppLanguage.current.toLocale()
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -83,12 +87,12 @@ fun ScanResultBottomSheet(
 
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Hasil Pemindaian",
+                        text = localizedString(R.string.scan_result_title),
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = DateTimeFormatterUtil.formatDisplay(scan.timestamp),
+                        text = DateTimeFormatterUtil.formatDisplay(scan.timestamp, locale),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -113,7 +117,7 @@ fun ScanResultBottomSheet(
                                 modifier = Modifier.size(16.dp)
                             )
                         },
-                        label = { Text("URL Valid") }
+                        label = { Text(localizedString(R.string.badge_valid_url)) }
                     )
                 }
             }
@@ -153,7 +157,7 @@ fun ScanResultBottomSheet(
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Salin Teks")
+                        Text(localizedString(R.string.action_copy_text))
                     }
 
                     Button(
@@ -167,7 +171,7 @@ fun ScanResultBottomSheet(
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Buka Link")
+                        Text(localizedString(R.string.action_open_link))
                     }
                 } else {
                     Button(
@@ -181,7 +185,7 @@ fun ScanResultBottomSheet(
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Salin Teks")
+                        Text(localizedString(R.string.action_copy_text))
                     }
                 }
             }

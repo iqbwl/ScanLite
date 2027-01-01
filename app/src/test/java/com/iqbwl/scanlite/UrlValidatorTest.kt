@@ -27,7 +27,7 @@ class UrlValidatorTest {
     @Test
     fun `plain text and barcodes are rejected as URLs`() {
         assertFalse(UrlValidator.isValidUrl("8992761111223"))
-        assertFalse(UrlValidator.isValidUrl("Halo ScanLite"))
+        assertFalse(UrlValidator.isValidUrl("Hello ScanLite"))
         assertFalse(UrlValidator.isValidUrl("https://invalid host.com"))
         assertFalse(UrlValidator.isValidUrl("mailto:user@example.com"))
         assertFalse(UrlValidator.isValidUrl(""))

@@ -22,6 +22,7 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.FileDownload
 import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.SaveAlt
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Share
@@ -49,13 +50,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.iqbwl.scanlite.R
 import com.iqbwl.scanlite.ui.common.ActionHelpers
+import com.iqbwl.scanlite.ui.common.LocalLocalizedContext
+import com.iqbwl.scanlite.ui.common.localizedString
 import com.iqbwl.scanlite.ui.history.components.HistoryItemCard
 import com.iqbwl.scanlite.ui.scanner.components.ScanResultBottomSheet
 import com.iqbwl.scanlite.util.CsvExporter
@@ -64,9 +69,11 @@ import com.iqbwl.scanlite.util.CsvExporter
 @Composable
 fun HistoryScreen(
     viewModel: HistoryViewModel,
+    onOpenOptions: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val localizedContext by rememberUpdatedState(LocalLocalizedContext.current)
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -82,13 +89,18 @@ fun HistoryScreen(
         viewModel.events.collect { event ->
             when (event) {
                 is HistoryEvent.ShowMessage -> {
-                    snackbarHostState.showSnackbar(event.message)
+                    val message = if (event.formatArg != null) {
+                        localizedContext.getString(event.messageRes, event.formatArg)
+                    } else {
+                        localizedContext.getString(event.messageRes)
+                    }
+                    snackbarHostState.showSnackbar(message)
                 }
 
                 is HistoryEvent.ShowUndoDelete -> {
                     val result = snackbarHostState.showSnackbar(
-                        message = "Riwayat dihapus",
-                        actionLabel = "Urungkan",
+                        message = localizedContext.getString(R.string.history_item_deleted),
+                        actionLabel = localizedContext.getString(R.string.action_undo),
                         duration = SnackbarDuration.Short
                     )
                     if (result == SnackbarResult.ActionPerformed) {
@@ -97,7 +109,7 @@ fun HistoryScreen(
                 }
 
                 is HistoryEvent.ShareCsv -> {
-                    ActionHelpers.shareCsvFile(context, event.csvUri)
+                    ActionHelpers.shareCsvFile(context, localizedContext, event.csvUri)
                 }
             }
         }
@@ -111,12 +123,12 @@ fun HistoryScreen(
                 title = {
                     Column {
                         Text(
-                            text = "Riwayat Scan",
+                            text = localizedString(R.string.history_title),
                             style = MaterialTheme.typography.titleLarge
                         )
                         if (uiState.totalCount > 0) {
                             Text(
-                                text = "${uiState.totalCount} item tersimpan",
+                                text = localizedString(R.string.history_saved_count, uiState.totalCount),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -124,13 +136,20 @@ fun HistoryScreen(
                     }
                 },
                 actions = {
+                    IconButton(onClick = onOpenOptions) {
+                        Icon(
+                            imageVector = Icons.Rounded.Language,
+                            contentDescription = localizedString(R.string.settings_content_desc)
+                        )
+                    }
+
                     IconButton(
                         onClick = viewModel::onRequestExportOptions,
                         enabled = uiState.totalCount > 0 && !uiState.isExporting
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.FileDownload,
-                            contentDescription = "Ekspor ke CSV"
+                            contentDescription = localizedString(R.string.action_export_csv)
                         )
                     }
 
@@ -140,7 +159,7 @@ fun HistoryScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.DeleteSweep,
-                            contentDescription = "Hapus Semua Riwayat",
+                            contentDescription = localizedString(R.string.action_delete_all),
                             tint = if (uiState.totalCount > 0) {
                                 MaterialTheme.colorScheme.error
                             } else {
@@ -174,7 +193,7 @@ fun HistoryScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 12.dp),
-                    placeholder = { Text("Cari teks atau format barcode...") },
+                    placeholder = { Text(localizedString(R.string.history_search_placeholder)) },
                     leadingIcon = {
                         Icon(
                             imageVector = Icons.Rounded.Search,
@@ -186,7 +205,7 @@ fun HistoryScreen(
                             IconButton(onClick = { viewModel.onSearchQueryChange("") }) {
                                 Icon(
                                     imageVector = Icons.Rounded.Close,
-                                    contentDescription = "Bersihkan pencarian"
+                                    contentDescription = localizedString(R.string.history_clear_search)
                                 )
                             }
                         }
@@ -203,7 +222,7 @@ fun HistoryScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "Tidak ada riwayat yang cocok dengan \"${uiState.searchQuery}\"",
+                            text = localizedString(R.string.history_no_matches, uiState.searchQuery),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center
@@ -229,7 +248,7 @@ fun HistoryScreen(
                                 onClick = { viewModel.onItemClick(item) },
                                 onCopyClick = {
                                     ActionHelpers.copyToClipboard(context, item.rawValue)
-                                    viewModel.emitMessage("Teks berhasil disalin ke clipboard")
+                                    viewModel.emitMessage(R.string.copied_to_clipboard)
                                 },
                                 onDeleteClick = { viewModel.onDeleteItem(item) }
                             )
@@ -247,24 +266,24 @@ fun HistoryScreen(
             onDismiss = viewModel::onDismissItemDetail,
             onCopyText = { text ->
                 ActionHelpers.copyToClipboard(context, text)
-                viewModel.emitMessage("Teks berhasil disalin ke clipboard")
+                viewModel.emitMessage(R.string.copied_to_clipboard)
             },
             onOpenLink = { url ->
                 val opened = ActionHelpers.openUrlInBrowser(context, url)
                 if (!opened) {
-                    viewModel.emitMessage("Tidak ditemukan aplikasi browser untuk membuka link")
+                    viewModel.emitMessage(R.string.no_browser_found)
                 }
             },
-            dismissButtonLabel = "Tutup"
+            dismissButtonLabel = localizedString(R.string.action_close)
         )
     }
 
     if (uiState.showDeleteAllDialog) {
         AlertDialog(
             onDismissRequest = viewModel::onDismissDeleteAllDialog,
-            title = { Text("Hapus Semua Riwayat?") },
+            title = { Text(localizedString(R.string.delete_all_dialog_title)) },
             text = {
-                Text("Seluruh ${uiState.totalCount} data riwayat pemindaian akan dihapus permanen dari perangkat ini.")
+                Text(localizedString(R.string.delete_all_dialog_message, uiState.totalCount))
             },
             confirmButton = {
                 Button(
@@ -273,12 +292,12 @@ fun HistoryScreen(
                         containerColor = MaterialTheme.colorScheme.error
                     )
                 ) {
-                    Text("Hapus Semua")
+                    Text(localizedString(R.string.action_delete_all))
                 }
             },
             dismissButton = {
                 TextButton(onClick = viewModel::onDismissDeleteAllDialog) {
-                    Text("Batal")
+                    Text(localizedString(R.string.action_cancel))
                 }
             }
         )
@@ -287,11 +306,11 @@ fun HistoryScreen(
     if (uiState.showExportOptionsDialog) {
         AlertDialog(
             onDismissRequest = viewModel::onDismissExportOptionsDialog,
-            title = { Text("Ekspor Riwayat ke CSV") },
+            title = { Text(localizedString(R.string.export_dialog_title)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
-                        text = "Pilih cara mengekspor ${uiState.totalCount} data riwayat scan dalam format CSV:",
+                        text = localizedString(R.string.export_dialog_message, uiState.totalCount),
                         style = MaterialTheme.typography.bodyMedium
                     )
                     Spacer(modifier = Modifier.height(4.dp))
@@ -309,7 +328,7 @@ fun HistoryScreen(
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Simpan ke Perangkat")
+                        Text(localizedString(R.string.export_save_device))
                     }
                     FilledTonalButton(
                         onClick = { viewModel.onShareCsv(context) },
@@ -322,14 +341,14 @@ fun HistoryScreen(
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Bagikan File CSV")
+                        Text(localizedString(R.string.export_share_file))
                     }
                 }
             },
             confirmButton = {},
             dismissButton = {
                 TextButton(onClick = viewModel::onDismissExportOptionsDialog) {
-                    Text("Batal")
+                    Text(localizedString(R.string.action_cancel))
                 }
             }
         )
@@ -361,7 +380,7 @@ private fun EmptyHistoryState(modifier: Modifier = Modifier) {
         Spacer(modifier = Modifier.height(18.dp))
 
         Text(
-            text = "Belum Ada Riwayat Scan",
+            text = localizedString(R.string.history_empty_title),
             style = MaterialTheme.typography.titleLarge,
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onBackground
@@ -370,7 +389,7 @@ private fun EmptyHistoryState(modifier: Modifier = Modifier) {
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "Hasil pemindaian QR Code atau Barcode dari kamera maupun galeri akan otomatis tersimpan di sini.",
+            text = localizedString(R.string.history_empty_desc),
             style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurfaceVariant

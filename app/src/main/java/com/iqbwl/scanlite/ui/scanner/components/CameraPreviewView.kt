@@ -1,6 +1,7 @@
 package com.iqbwl.scanlite.ui.scanner.components
 
 import android.util.Log
+import androidx.annotation.StringRes
 import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
@@ -20,6 +21,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.iqbwl.scanlite.R
 import com.iqbwl.scanlite.scanner.BarcodeAnalyzer
 import com.iqbwl.scanlite.scanner.DetectedBarcode
 import java.util.concurrent.Executors
@@ -30,7 +32,7 @@ fun CameraPreviewView(
     isScanningPaused: Boolean,
     onFlashAvailabilityChanged: (Boolean) -> Unit,
     onBarcodeDetected: (DetectedBarcode) -> Unit,
-    onCameraError: (String) -> Unit,
+    onCameraError: (@StringRes Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -96,8 +98,8 @@ fun CameraPreviewView(
                 boundCamera = camera
                 currentOnFlashAvailabilityChanged(camera.cameraInfo.hasFlashUnit())
             } catch (e: Exception) {
-                Log.e("CameraPreviewView", "Gagal memulai kamera CameraX", e)
-                currentOnCameraError("Gagal membuka kamera. Pastikan kamera tidak sedang digunakan aplikasi lain.")
+                Log.e("CameraPreviewView", "Failed to start CameraX preview", e)
+                currentOnCameraError(R.string.camera_error_message)
             }
         }
 
@@ -109,7 +111,7 @@ fun CameraPreviewView(
                     cameraProviderFuture.get().unbindAll()
                 }
             } catch (_: Exception) {
-                // Abaikan error saat proses cleanup kamera
+                // Ignore cleanup exceptions during camera teardown
             }
             boundCamera = null
             barcodeAnalyzer.close()

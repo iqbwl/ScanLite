@@ -9,7 +9,7 @@ object UrlValidator {
     private val HOST_REGEX = Regex("^[a-zA-Z0-9-]+(\\.[a-zA-Z0-9-]+)+$")
 
     /**
-     * Memeriksa apakah teks merupakan URL web (http/https atau diawali www.) yang valid.
+     * Checks whether the input is a valid HTTP/HTTPS or www-prefixed web URL.
      */
     fun isValidUrl(input: String): Boolean {
         val trimmed = input.trim()
@@ -36,7 +36,7 @@ object UrlValidator {
     }
 
     /**
-     * Menormalkan URL agar selalu memiliki skema http:// atau https:// saat dibuka melalui Intent.
+     * Ensures the URL has an explicit http:// or https:// scheme before launching an Intent.
      */
     fun normalizeUrl(input: String): String {
         val trimmed = input.trim()

@@ -36,8 +36,8 @@ class CsvExporterTest {
         )
 
         val csv = CsvExporter.buildCsvContent(sample)
-        assertTrue(csv.startsWith("\uFEFFID,Format,Konten,URL Valid,Waktu Scan\r\n"))
-        assertTrue(csv.contains("1,QR Code,\"https://example.com/item?a=1,2\",Ya,"))
-        assertTrue(csv.contains("2,EAN-13,8991234567890,Tidak,"))
+        assertTrue(csv.startsWith("\uFEFFID,Format,Content,Valid URL,Scanned At\r\n"))
+        assertTrue(csv.contains("1,QR Code,\"https://example.com/item?a=1,2\",Yes,"))
+        assertTrue(csv.contains("2,EAN-13,8991234567890,No,"))
     }
 }

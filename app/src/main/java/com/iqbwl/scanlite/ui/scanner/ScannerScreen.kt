@@ -24,6 +24,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CameraAlt
 import androidx.compose.material.icons.rounded.FlashOff
 import androidx.compose.material.icons.rounded.FlashOn
+import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -47,6 +48,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -56,7 +58,11 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.iqbwl.scanlite.R
 import com.iqbwl.scanlite.ui.common.ActionHelpers
+import com.iqbwl.scanlite.ui.common.LocalAppLanguage
+import com.iqbwl.scanlite.ui.common.LocalLocalizedContext
+import com.iqbwl.scanlite.ui.common.localizedString
 import com.iqbwl.scanlite.ui.scanner.components.CameraPreviewView
 import com.iqbwl.scanlite.ui.scanner.components.ScanGuideOverlay
 import com.iqbwl.scanlite.ui.scanner.components.ScanResultBottomSheet
@@ -65,9 +71,12 @@ import com.iqbwl.scanlite.ui.theme.TealAccentLight
 @Composable
 fun ScannerScreen(
     viewModel: ScannerViewModel,
+    onOpenOptions: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val localizedContext = LocalLocalizedContext.current
+    val currentLanguage = LocalAppLanguage.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -96,7 +105,7 @@ fun ScannerScreen(
         }
     }
 
-    // Perbarui status izin saat kembali dari halaman Pengaturan sistem
+    // Refresh camera permission state when returning from system Settings
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
@@ -113,7 +122,7 @@ fun ScannerScreen(
         }
     }
 
-    // Minta izin kamera otomatis saat layar pertama kali dibuka
+    // Request camera permission automatically on first launch
     LaunchedEffect(Unit) {
         if (!hasCameraPermission && !hasRequestedPermission) {
             hasRequestedPermission = true
@@ -121,9 +130,9 @@ fun ScannerScreen(
         }
     }
 
-    LaunchedEffect(uiState.snackbarMessage) {
-        val message = uiState.snackbarMessage ?: return@LaunchedEffect
-        snackbarHostState.showSnackbar(message)
+    LaunchedEffect(uiState.snackbarMessageRes) {
+        val messageRes = uiState.snackbarMessageRes ?: return@LaunchedEffect
+        snackbarHostState.showSnackbar(localizedContext.getString(messageRes))
         viewModel.onSnackbarShown()
     }
 
@@ -147,8 +156,8 @@ fun ScannerScreen(
                 modifier = Modifier.fillMaxSize()
             )
 
-            // Header overlay dengan judul aplikasi, tombol Flash, dan tombol Galeri
             ScannerTopControls(
+                languageCode = currentLanguage.shortCode,
                 isFlashEnabled = uiState.isFlashEnabled,
                 hasFlashUnit = uiState.hasFlashUnit,
                 onToggleFlash = viewModel::onToggleFlash,
@@ -157,6 +166,7 @@ fun ScannerScreen(
                         PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
                     )
                 },
+                onOpenOptions = onOpenOptions,
                 modifier = Modifier
                     .align(Alignment.TopCenter)
                     .fillMaxWidth()
@@ -164,7 +174,6 @@ fun ScannerScreen(
                     .padding(horizontal = 16.dp, vertical = 14.dp)
             )
 
-            // Petunjuk singkat di bagian bawah preview kamera
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
@@ -177,21 +186,22 @@ fun ScannerScreen(
                     color = Color.Black.copy(alpha = 0.62f)
                 ) {
                     Text(
-                        text = "Arahkan kamera ke QR Code atau Barcode",
+                        text = localizedString(R.string.scan_guide_hint),
                         style = MaterialTheme.typography.bodyMedium,
                         color = Color.White,
                         modifier = Modifier.padding(horizontal = 18.dp, vertical = 10.dp)
                     )
                 }
 
-                // Tombol cepat bawah untuk Senter & Galeri agar mudah dijangkau satu tangan
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     QuickActionPill(
                         icon = if (uiState.isFlashEnabled) Icons.Rounded.FlashOn else Icons.Rounded.FlashOff,
-                        label = if (uiState.isFlashEnabled) "Senter Nyala" else "Senter",
+                        label = localizedString(
+                            if (uiState.isFlashEnabled) R.string.action_flash_on else R.string.action_flash
+                        ),
                         isActive = uiState.isFlashEnabled,
                         enabled = uiState.hasFlashUnit,
                         onClick = viewModel::onToggleFlash
@@ -199,7 +209,7 @@ fun ScannerScreen(
 
                     QuickActionPill(
                         icon = Icons.Rounded.PhotoLibrary,
-                        label = "Galeri",
+                        label = localizedString(R.string.action_gallery),
                         isActive = false,
                         enabled = !uiState.isScanningGallery,
                         onClick = {
@@ -223,6 +233,7 @@ fun ScannerScreen(
                         PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
                     )
                 },
+                onOpenOptions = onOpenOptions,
                 modifier = Modifier.fillMaxSize()
             )
         }
@@ -245,7 +256,7 @@ fun ScannerScreen(
                     ) {
                         CircularProgressIndicator()
                         Text(
-                            text = "Memindai gambar...",
+                            text = localizedString(R.string.scanning_gallery_progress),
                             style = MaterialTheme.typography.bodyMedium
                         )
                     }
@@ -268,25 +279,27 @@ fun ScannerScreen(
             onDismiss = viewModel::onDismissResultSheet,
             onCopyText = { text ->
                 ActionHelpers.copyToClipboard(context, text)
-                viewModel.showMessage("Teks berhasil disalin ke clipboard")
+                viewModel.showMessage(R.string.copied_to_clipboard)
             },
             onOpenLink = { url ->
                 val opened = ActionHelpers.openUrlInBrowser(context, url)
                 if (!opened) {
-                    viewModel.showMessage("Tidak ditemukan aplikasi browser untuk membuka link")
+                    viewModel.showMessage(R.string.no_browser_found)
                 }
             },
-            dismissButtonLabel = "Scan Lagi"
+            dismissButtonLabel = localizedString(R.string.action_scan_again)
         )
     }
 }
 
 @Composable
 private fun ScannerTopControls(
+    languageCode: String,
     isFlashEnabled: Boolean,
     hasFlashUnit: Boolean,
     onToggleFlash: () -> Unit,
     onPickFromGallery: () -> Unit,
+    onOpenOptions: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Row(
@@ -299,14 +312,41 @@ private fun ScannerTopControls(
             color = Color.Black.copy(alpha = 0.52f)
         ) {
             Text(
-                text = "ScanLite",
+                text = localizedString(R.string.app_name),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                 color = Color.White,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
             )
         }
 
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Surface(
+                onClick = onOpenOptions,
+                shape = RoundedCornerShape(50),
+                color = Color.Black.copy(alpha = 0.52f)
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Language,
+                        contentDescription = localizedString(R.string.settings_content_desc),
+                        tint = Color.White,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Text(
+                        text = languageCode,
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                        color = Color.White
+                    )
+                }
+            }
+
             IconButton(
                 onClick = onToggleFlash,
                 enabled = hasFlashUnit,
@@ -319,7 +359,9 @@ private fun ScannerTopControls(
             ) {
                 Icon(
                     imageVector = if (isFlashEnabled) Icons.Rounded.FlashOn else Icons.Rounded.FlashOff,
-                    contentDescription = if (isFlashEnabled) "Matikan Senter" else "Nyalakan Senter",
+                    contentDescription = localizedString(
+                        if (isFlashEnabled) R.string.action_flash_turn_off else R.string.action_flash_turn_on
+                    ),
                     tint = when {
                         !hasFlashUnit -> Color.White.copy(alpha = 0.35f)
                         isFlashEnabled -> Color.Black
@@ -337,7 +379,7 @@ private fun ScannerTopControls(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.PhotoLibrary,
-                    contentDescription = "Ambil Gambar dari Galeri",
+                    contentDescription = localizedString(R.string.action_gallery_desc),
                     tint = Color.White
                 )
             }
@@ -347,7 +389,7 @@ private fun ScannerTopControls(
 
 @Composable
 private fun QuickActionPill(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    icon: ImageVector,
     label: String,
     isActive: Boolean,
     enabled: Boolean,
@@ -392,87 +434,103 @@ private fun CameraPermissionPrompt(
     onRequestPermission: () -> Unit,
     onOpenSettings: () -> Unit,
     onPickFromGallery: () -> Unit,
+    onOpenOptions: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Surface(
         modifier = modifier,
         color = MaterialTheme.colorScheme.background
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .statusBarsPadding()
-                .padding(horizontal = 28.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Surface(
-                shape = CircleShape,
-                color = MaterialTheme.colorScheme.primaryContainer,
-                modifier = Modifier.size(80.dp)
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        imageVector = Icons.Rounded.CameraAlt,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                        modifier = Modifier.size(38.dp)
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(20.dp))
-
-            Text(
-                text = "Izin Kamera Diperlukan",
-                style = MaterialTheme.typography.headlineSmall,
-                textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.onBackground
-            )
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            Text(
-                text = "ScanLite membutuhkan akses kamera untuk memindai QR Code dan Barcode secara langsung. Anda juga tetap bisa memindai gambar dari galeri.",
-                style = MaterialTheme.typography.bodyMedium,
-                textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            Button(
-                onClick = onRequestPermission,
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp)
-            ) {
-                Text("Izinkan Kamera")
-            }
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            FilledTonalButton(
-                onClick = onPickFromGallery,
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp)
+        Box(modifier = Modifier.fillMaxSize()) {
+            IconButton(
+                onClick = onOpenOptions,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .statusBarsPadding()
+                    .padding(12.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.PhotoLibrary,
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp)
+                    imageVector = Icons.Rounded.Language,
+                    contentDescription = localizedString(R.string.settings_content_desc)
                 )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text("Scan dari Galeri")
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
-
-            OutlinedButton(
-                onClick = onOpenSettings,
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp)
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .statusBarsPadding()
+                    .padding(horizontal = 28.dp),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Text("Buka Pengaturan Aplikasi")
+                Surface(
+                    shape = CircleShape,
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    modifier = Modifier.size(80.dp)
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Icon(
+                            imageVector = Icons.Rounded.CameraAlt,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                            modifier = Modifier.size(38.dp)
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(20.dp))
+
+                Text(
+                    text = localizedString(R.string.camera_permission_title),
+                    style = MaterialTheme.typography.headlineSmall,
+                    textAlign = TextAlign.Center,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                Text(
+                    text = localizedString(R.string.camera_permission_desc),
+                    style = MaterialTheme.typography.bodyMedium,
+                    textAlign = TextAlign.Center,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                Button(
+                    onClick = onRequestPermission,
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(14.dp)
+                ) {
+                    Text(localizedString(R.string.grant_permission))
+                }
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                FilledTonalButton(
+                    onClick = onPickFromGallery,
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(14.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.PhotoLibrary,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(localizedString(R.string.scan_from_gallery))
+                }
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                OutlinedButton(
+                    onClick = onOpenSettings,
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(14.dp)
+                ) {
+                    Text(localizedString(R.string.open_settings))
+                }
             }
         }
     }

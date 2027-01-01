@@ -59,10 +59,10 @@ fun ScanGuideOverlay(
         val bottom = top + frameSizePx
         val radiusPx = cornerRadius.toPx()
 
-        // Lapisan gelap di luar area kotak panduan
+        // Dimmed scrim outside the scan guide box
         drawRect(color = Color.Black.copy(alpha = 0.56f))
 
-        // Area transparan di tengah untuk jendela scan
+        // Transparent center cutout window
         drawRoundRect(
             color = Color.Transparent,
             topLeft = Offset(left, top),
@@ -71,7 +71,7 @@ fun ScanGuideOverlay(
             blendMode = BlendMode.Clear
         )
 
-        // Garis tipis pembatas frame
+        // Subtle inner border
         drawRoundRect(
             color = Color.White.copy(alpha = 0.3f),
             topLeft = Offset(left, top),
@@ -80,7 +80,7 @@ fun ScanGuideOverlay(
             style = Stroke(width = 1.5.dp.toPx())
         )
 
-        // Siku panduan (corner brackets) di 4 sudut kotak
+        // Corner guide brackets
         val bracketLength = 32.dp.toPx()
         val strokeStyle = Stroke(
             width = 4.dp.toPx(),
@@ -89,25 +89,25 @@ fun ScanGuideOverlay(
         )
 
         val brackets = Path().apply {
-            // Kiri atas
+            // Top-left
             moveTo(left, top + bracketLength)
             lineTo(left, top + radiusPx)
             quadraticTo(left, top, left + radiusPx, top)
             lineTo(left + bracketLength, top)
 
-            // Kanan atas
+            // Top-right
             moveTo(right - bracketLength, top)
             lineTo(right - radiusPx, top)
             quadraticTo(right, top, right, top + radiusPx)
             lineTo(right, top + bracketLength)
 
-            // Kiri bawah
+            // Bottom-left
             moveTo(left, bottom - bracketLength)
             lineTo(left, bottom - radiusPx)
             quadraticTo(left, bottom, left + radiusPx, bottom)
             lineTo(left + bracketLength, bottom)
 
-            // Kanan bawah
+            // Bottom-right
             moveTo(right - bracketLength, bottom)
             lineTo(right - radiusPx, bottom)
             quadraticTo(right, bottom, right, bottom - radiusPx)
@@ -120,7 +120,7 @@ fun ScanGuideOverlay(
             style = strokeStyle
         )
 
-        // Animasi garis pemindai saat aktif
+        // Animated scan laser line while active
         if (isScanningActive) {
             val padding = 18.dp.toPx()
             val lineY = top + padding + (frameSizePx - padding * 2f) * laserProgress

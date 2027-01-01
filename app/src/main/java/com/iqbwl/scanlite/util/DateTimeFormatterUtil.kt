@@ -6,10 +6,8 @@ import java.util.Locale
 
 object DateTimeFormatterUtil {
 
-    private val indonesianLocale = Locale("id", "ID")
-
-    fun formatDisplay(timestampMillis: Long): String {
-        val formatter = SimpleDateFormat("dd MMM yyyy, HH:mm", indonesianLocale)
+    fun formatDisplay(timestampMillis: Long, locale: Locale = Locale.ENGLISH): String {
+        val formatter = SimpleDateFormat("dd MMM yyyy, HH:mm", locale)
         return formatter.format(Date(timestampMillis))
     }
 

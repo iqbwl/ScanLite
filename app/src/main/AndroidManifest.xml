@@ -2,19 +2,18 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Permission utama untuk preview kamera & scanning QR/Barcode -->
+    <!-- Camera permission for live preview and QR/Barcode scanning -->
     <uses-permission android:name="android.permission.CAMERA" />
 
     <!--
-        Opsional fallback untuk perangkat Android 12 ke bawah jika menggunakan pembacaan media langsung.
-        Android Photo Picker (PickVisualMedia) pada Android 13+ dan backport Play Services
-        tidak membutuhkan permission penyimpanan tambahan.
+        Optional fallback for Android 12 and below when reading gallery images.
+        Android Photo Picker (PickVisualMedia) on Android 13+ requires no storage permission.
     -->
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
 
-    <!-- Fitur kamera ditandai required="false" agar aplikasi tetap dapat diinstal di semua perangkat -->
+    <!-- Hardware features marked optional so the app remains installable on all devices -->
     <uses-feature
         android:name="android.hardware.camera"
         android:required="false" />
@@ -25,7 +24,7 @@
         android:name="android.hardware.camera.flash"
         android:required="false" />
 
-    <!-- Queries untuk memeriksa aplikasi browser saat membuka URL (Android 11+ package visibility) -->
+    <!-- Package visibility queries for opening HTTP/HTTPS links on Android 11+ -->
     <queries>
         <intent>
             <action android:name="android.intent.action.VIEW" />
@@ -51,7 +50,7 @@
         android:theme="@style/Theme.ScanLite"
         tools:targetApi="35">
 
-        <!-- Auto-download model ML Kit Barcode saat instalasi via Google Play -->
+        <!-- Auto-download ML Kit Barcode model during Google Play install -->
         <meta-data
             android:name="com.google.mlkit.vision.DEPENDENCIES"
             android:value="barcode" />
@@ -59,6 +58,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:launchMode="singleTop"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.ScanLite"
             tools:ignore="LockedOrientationActivity">
@@ -68,7 +68,22 @@
             </intent-filter>
         </activity>
 
-        <!-- FileProvider untuk berbagi file ekspor CSV secara aman -->
+        <!-- Quick Settings panel shortcut tile (swipe-down toolbar) -->
+        <service
+            android:name=".tile.ScanLiteTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_qs_scanlite"
+            android:label="@string/qs_tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="false" />
+        </service>
+
+        <!-- FileProvider for securely sharing exported CSV files -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

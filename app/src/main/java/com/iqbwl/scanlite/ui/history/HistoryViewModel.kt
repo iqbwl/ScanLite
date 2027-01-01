@@ -2,9 +2,11 @@ package com.iqbwl.scanlite.ui.history
 
 import android.content.Context
 import android.net.Uri
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.iqbwl.scanlite.R
 import com.iqbwl.scanlite.data.local.ScanHistoryEntity
 import com.iqbwl.scanlite.data.repository.ScanHistoryRepository
 import com.iqbwl.scanlite.util.CsvExporter
@@ -20,7 +22,11 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 sealed interface HistoryEvent {
-    data class ShowMessage(val message: String) : HistoryEvent
+    data class ShowMessage(
+        @StringRes val messageRes: Int,
+        val formatArg: Any? = null
+    ) : HistoryEvent
+
     data class ShowUndoDelete(val deletedItem: ScanHistoryEntity) : HistoryEvent
     data class ShareCsv(val csvUri: Uri) : HistoryEvent
 }
@@ -120,14 +126,14 @@ class HistoryViewModel(
         viewModelScope.launch {
             repository.deleteAll()
             selectedItem.value = null
-            _events.emit(HistoryEvent.ShowMessage("Semua riwayat scan telah dihapus"))
+            _events.emit(HistoryEvent.ShowMessage(R.string.history_all_deleted))
         }
     }
 
     fun onRequestExportOptions() {
         if (uiState.value.totalCount == 0) {
             viewModelScope.launch {
-                _events.emit(HistoryEvent.ShowMessage("Belum ada riwayat untuk diekspor"))
+                _events.emit(HistoryEvent.ShowMessage(R.string.export_empty_message))
             }
             return
         }
@@ -148,11 +154,14 @@ class HistoryViewModel(
             result.fold(
                 onSuccess = {
                     _events.emit(
-                        HistoryEvent.ShowMessage("Berhasil mengekspor ${items.size} riwayat ke CSV")
+                        HistoryEvent.ShowMessage(
+                            messageRes = R.string.export_success,
+                            formatArg = items.size
+                        )
                     )
                 },
                 onFailure = {
-                    _events.emit(HistoryEvent.ShowMessage("Gagal menyimpan file CSV"))
+                    _events.emit(HistoryEvent.ShowMessage(R.string.export_save_failed))
                 }
             )
         }
@@ -171,15 +180,15 @@ class HistoryViewModel(
                     _events.emit(HistoryEvent.ShareCsv(uri))
                 },
                 onFailure = {
-                    _events.emit(HistoryEvent.ShowMessage("Gagal menyiapkan file CSV untuk dibagikan"))
+                    _events.emit(HistoryEvent.ShowMessage(R.string.export_share_failed))
                 }
             )
         }
     }
 
-    fun emitMessage(message: String) {
+    fun emitMessage(@StringRes messageRes: Int) {
         viewModelScope.launch {
-            _events.emit(HistoryEvent.ShowMessage(message))
+            _events.emit(HistoryEvent.ShowMessage(messageRes))
         }
     }
 
