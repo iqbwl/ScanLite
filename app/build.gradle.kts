@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "com.scanlite.app"
+    namespace = "com.iqbwl.scanlite"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.scanlite.app"
+        applicationId = "com.iqbwl.scanlite"
         minSdk = 24
         targetSdk = 35
         versionCode = 1
