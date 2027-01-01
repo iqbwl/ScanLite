@@ -1,7 +1,6 @@
 package com.iqbwl.scanlite.ui.scanner.components
 
 import android.util.Log
-import androidx.annotation.StringRes
 import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
@@ -32,7 +31,7 @@ fun CameraPreviewView(
     isScanningPaused: Boolean,
     onFlashAvailabilityChanged: (Boolean) -> Unit,
     onBarcodeDetected: (DetectedBarcode) -> Unit,
-    onCameraError: (@StringRes Int) -> Unit,
+    onCameraError: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
