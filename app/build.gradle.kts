@@ -13,8 +13,12 @@ android {
         applicationId = "com.iqbwl.scanlite"
         minSdk = 24
         targetSdk = 35
-        versionCode = 3
-        versionName = "1.1.1"
+        versionCode = 4
+        versionName = "1.1.2"
+
+        ndk {
+            abiFilters += listOf("arm64-v8a")
+        }
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -22,15 +26,6 @@ android {
     androidResources {
         // Keep only supported app languages to strip unused library translations
         localeFilters.addAll(listOf("en", "id", "in"))
-    }
-
-    splits {
-        abi {
-            isEnable = true
-            reset()
-            include("arm64-v8a", "armeabi-v7a")
-            isUniversalApk = false
-        }
     }
 
     val hasReleaseKeystore = !System.getenv("RELEASE_KEYSTORE_PATH").isNullOrBlank()

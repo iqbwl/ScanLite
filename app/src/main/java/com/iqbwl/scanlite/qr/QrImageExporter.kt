@@ -30,7 +30,7 @@ object QrImageExporter {
         payload: String
     ): Result<Uri> = withContext(Dispatchers.IO) {
         runCatching {
-            val bitmap = QrCodeGenerator.generateBitmap(payload, sizePx = EXPORT_SIZE_PX)
+            val bitmap = QrCodeGenerator.generateBitmap(context, payload, sizePx = EXPORT_SIZE_PX)
             val fileName = defaultFileName()
             val resolver = context.contentResolver
 
@@ -71,7 +71,7 @@ object QrImageExporter {
         payload: String
     ): Result<Unit> = withContext(Dispatchers.IO) {
         runCatching {
-            val bitmap = QrCodeGenerator.generateBitmap(payload, sizePx = EXPORT_SIZE_PX)
+            val bitmap = QrCodeGenerator.generateBitmap(context, payload, sizePx = EXPORT_SIZE_PX)
             try {
                 context.contentResolver.openOutputStream(uri)?.use { stream ->
                     if (!bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)) {
@@ -90,7 +90,7 @@ object QrImageExporter {
         payload: String
     ): Result<Uri> = withContext(Dispatchers.IO) {
         runCatching {
-            val bitmap = QrCodeGenerator.generateBitmap(payload, sizePx = EXPORT_SIZE_PX)
+            val bitmap = QrCodeGenerator.generateBitmap(context, payload, sizePx = EXPORT_SIZE_PX)
             try {
                 val exportDir = File(context.cacheDir, "exports").apply {
                     if (!exists()) mkdirs()

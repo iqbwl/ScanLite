@@ -16,8 +16,8 @@ A lightweight, free, ad-free, and offline Android QR code & barcode scanner buil
 ## Installation
 
 1. Open the [**GitHub Releases**](https://github.com/iqbwl/ScanLite/releases/latest) page.
-2. Under **Assets**, download **`ScanLite-vX.Y.Z-arm64-v8a.apk`** (recommended for most modern Android phones) or **`ScanLite-vX.Y.Z-armeabi-v7a.apk`** (for older 32-bit devices).
-3. Open the downloaded APK on your Android device (**Android 7.0 / API 24** or higher) and allow installing from unknown sources if prompted.
+2. Download the latest **`ScanLite-vX.Y.Z.apk`** file under **Assets**.
+3. Open the downloaded APK on your Android device (**Android 7.0 / API 24** or higher, 64-bit `arm64-v8a`) and allow installing from unknown sources if prompted.
 
 ## Tech Stack
 

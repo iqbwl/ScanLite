@@ -1,11 +1,12 @@
 package com.iqbwl.scanlite.ui.create
 
+import android.app.Application
 import android.content.Context
 import android.net.Uri
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.annotation.StringRes
-import androidx.lifecycle.ViewModel
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.iqbwl.scanlite.R
 import com.iqbwl.scanlite.qr.QrCodeGenerator
@@ -31,7 +32,7 @@ sealed interface CreateQrEvent {
     data class SharePng(val pngUri: Uri) : CreateQrEvent
 }
 
-class CreateQrViewModel : ViewModel() {
+class CreateQrViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _uiState = MutableStateFlow(CreateQrUiState())
     val uiState: StateFlow<CreateQrUiState> = _uiState.asStateFlow()
@@ -170,9 +171,14 @@ class CreateQrViewModel : ViewModel() {
 
         generateJob = viewModelScope.launch {
             delay(120L)
+            val appContext = getApplication<Application>()
             val bitmap = withContext(Dispatchers.Default) {
                 runCatching {
-                    QrCodeGenerator.generateBitmap(content = payload, sizePx = PREVIEW_SIZE_PX)
+                    QrCodeGenerator.generateBitmap(
+                        context = appContext,
+                        content = payload,
+                        sizePx = PREVIEW_SIZE_PX
+                    )
                 }.getOrNull()
             }
             _uiState.update {

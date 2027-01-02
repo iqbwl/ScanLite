@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Rounded teal badge background -->
+    <path
+        android:fillColor="#0F766E"
+        android:pathData="M24,6 L84,6 Q102,6 102,24 L102,84 Q102,102 84,102 L24,102 Q6,102 6,84 L6,24 Q6,6 24,6 Z" />
+
+    <!-- Subtle inner corner scanner brackets -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M20,34 L20,24 Q20,20 24,20 L34,20 M74,20 L84,20 Q88,20 88,24 L88,34 M20,74 L20,84 Q20,88 24,88 L34,88 M74,88 L84,88 Q88,88 88,84 L88,74"
+        android:strokeWidth="4.2"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Cute T-Rex Dino silhouette -->
+    <path
+        android:fillColor="#5EEAD4"
+        android:pathData="M53,31 L70,31 Q74,31 74,35 L74,43 Q74,46 71,46 L63,46 L63,48 L69,48 Q71,48 71,50 L71,52 Q71,54 68,54 L59,54 L59,58 L65,58 Q67,58 67,60.5 Q67,63 65,63 L59,63 L59,68 L56,68 L56,75 Q56,77 54,77 L51,77 Q49,77 49,75 L49,69 L44,69 L44,75 Q44,77 42,77 L39,77 Q37,77 37,75 L37,66 L32,61 Q30,59 30,55.5 L30,52 Q30,49.5 32.5,49.5 Q35,49.5 35,52 L35,54.5 L40.5,58 L45,52 L48.5,52 L48.5,35 Q48.5,31 53,31 Z" />
+
+    <!-- Dino eye -->
+    <path
+        android:fillColor="#042F2E"
+        android:pathData="M56.5,36 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0" />
+
+    <!-- Crisp scanner beam -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M24,57 L84,57"
+        android:strokeWidth="3.2"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+</vector>
