@@ -4,8 +4,6 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
-import android.graphics.Paint
-import android.graphics.RectF
 import android.graphics.drawable.Drawable
 import androidx.core.content.ContextCompat
 import com.google.zxing.BarcodeFormat
@@ -18,12 +16,11 @@ import kotlin.math.roundToInt
 
 object QrCodeGenerator {
 
-    private const val CENTER_LOGO_RATIO = 0.20f
-    private const val CENTER_BADGE_PADDING_RATIO = 0.03f
+    private const val CENTER_LOGO_RATIO = 0.21f
 
     /**
      * Pure JVM QR BitMatrix encoder using High (30%) error correction so
-     * a centered brand badge remains reliably scannable across QR readers.
+     * a centered monochrome logo remains reliably scannable across QR readers.
      */
     fun encodeBitMatrix(
         content: String,
@@ -43,7 +40,8 @@ object QrCodeGenerator {
     }
 
     /**
-     * Generates a crisp ARGB_8888 QR code Bitmap with the ScanLite icon centered inside.
+     * Generates a crisp ARGB_8888 QR code Bitmap with a flush monochrome
+     * ScanLite icon centered inside (zero outer white border gap).
      */
     fun generateBitmap(
         context: Context,
@@ -70,11 +68,7 @@ object QrCodeGenerator {
 
         val logoDrawable = ContextCompat.getDrawable(context, R.drawable.ic_qr_logo)
         if (logoDrawable != null) {
-            drawCenterLogo(
-                bitmap = bitmap,
-                logoDrawable = logoDrawable,
-                backgroundColor = backgroundColor
-            )
+            drawCenterLogo(bitmap = bitmap, logoDrawable = logoDrawable)
         }
 
         return bitmap
@@ -82,34 +76,14 @@ object QrCodeGenerator {
 
     private fun drawCenterLogo(
         bitmap: Bitmap,
-        logoDrawable: Drawable,
-        backgroundColor: Int
+        logoDrawable: Drawable
     ) {
         val canvas = Canvas(bitmap)
         val minDimension = minOf(bitmap.width, bitmap.height).toFloat()
         val logoSize = (minDimension * CENTER_LOGO_RATIO).roundToInt()
-        val padding = minDimension * CENTER_BADGE_PADDING_RATIO
 
-        val centerX = bitmap.width / 2f
-        val centerY = bitmap.height / 2f
-        val halfLogo = logoSize / 2f
-
-        val badgeRect = RectF(
-            centerX - halfLogo - padding,
-            centerY - halfLogo - padding,
-            centerX + halfLogo + padding,
-            centerY + halfLogo + padding
-        )
-        val cornerRadius = (logoSize + padding * 2f) * 0.24f
-
-        val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = backgroundColor
-            style = Paint.Style.FILL
-        }
-        canvas.drawRoundRect(badgeRect, cornerRadius, cornerRadius, bgPaint)
-
-        val left = (centerX - halfLogo).roundToInt()
-        val top = (centerY - halfLogo).roundToInt()
+        val left = ((bitmap.width - logoSize) / 2f).roundToInt()
+        val top = ((bitmap.height - logoSize) / 2f).roundToInt()
         logoDrawable.setBounds(left, top, left + logoSize, top + logoSize)
         logoDrawable.draw(canvas)
     }
