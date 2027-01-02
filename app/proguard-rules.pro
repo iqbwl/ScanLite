@@ -1,8 +1,9 @@
-# ScanLite ProGuard Rules
+# ScanLite R8 / ProGuard Rules
 -keepattributes *Annotation*
 
-# Room
+# Room Database
 -keep class * extends androidx.room.RoomDatabase
+-keep class com.iqbwl.scanlite.data.local.** { *; }
 -dontwarn androidx.room.paging.**
 
 # ML Kit Barcode Scanning

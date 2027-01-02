@@ -16,7 +16,7 @@ A lightweight, free, ad-free, and offline Android QR code & barcode scanner buil
 ## Installation
 
 1. Open the [**GitHub Releases**](https://github.com/iqbwl/ScanLite/releases/latest) page.
-2. Download the latest `ScanLite-vX.Y.Z.apk` file under **Assets**.
+2. Under **Assets**, download **`ScanLite-vX.Y.Z-arm64-v8a.apk`** (recommended for most modern Android phones) or **`ScanLite-vX.Y.Z-armeabi-v7a.apk`** (for older 32-bit devices).
 3. Open the downloaded APK on your Android device (**Android 7.0 / API 24** or higher) and allow installing from unknown sources if prompted.
 
 ## Tech Stack
@@ -28,48 +28,20 @@ A lightweight, free, ad-free, and offline Android QR code & barcode scanner buil
 - **QR Code Generation**: ZXing Core (on-device)
 - **Local Storage**: Room Database + KSP
 - **Concurrency**: Kotlin Coroutines & StateFlow
-- **CI/CD**: GitHub Actions (automated unit tests, APK builds, and GitHub Releases)
 
 ## Building from Source
-
-### Local Build
 
 **Requirements**: Android Studio Ladybug (2024.2+) or **JDK 17** with Android SDK 35.
 
 ```bash
-# Clone the repository
 git clone https://github.com/iqbwl/ScanLite.git
 cd ScanLite
 
-# Run unit tests
 ./gradlew test
-
-# Build debug APK
-./gradlew assembleDebug
+./gradlew assembleRelease
 ```
 
-The generated APK will be located at `app/build/outputs/apk/debug/app-debug.apk`.
-
-### Automated CI/CD (GitHub Actions)
-
-Every push to `main`/`master` or manual `workflow_dispatch` runs unit tests, builds the debug APK, and uploads `ScanLite-debug-apk` as a workflow artifact. Pushing a version tag (`v*`) automatically publishes a GitHub Release with the attached `ScanLite-vX.Y.Z.apk`.
-
-## Versioning
-
-ScanLite follows [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`):
-
-- **MAJOR**: Breaking changes or major architectural/UI overhauls
-- **MINOR**: Backward-compatible new features
-- **PATCH**: Bug fixes and minor improvements
-
-To publish a new release:
-1. Update `versionCode` and `versionName` in `app/build.gradle.kts`.
-2. Commit your changes to `main`.
-3. Tag and push the release:
-   ```bash
-   git tag -a v1.0.0 -m "Release v1.0.0"
-   git push origin v1.0.0
-   ```
+The generated APKs will be located in `app/build/outputs/apk/release/`.
 
 ## Privacy
 

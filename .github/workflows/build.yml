@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   build:
-    name: Test, Build APK & Release
+    name: Test, Build Release APK & Release
     runs-on: ubuntu-latest
 
     steps:
@@ -36,25 +36,29 @@ jobs:
       - name: Run unit tests
         run: ./gradlew test
 
-      - name: Build Debug APK
-        run: ./gradlew assembleDebug
+      - name: Build optimized Release APKs
+        run: ./gradlew assembleRelease
 
-      - name: Upload Debug APK artifact
+      - name: Upload Release APK artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: ScanLite-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: ScanLite-release-apks
+          path: app/build/outputs/apk/release/*-release.apk
           if-no-files-found: error
 
-      - name: Prepare versioned APK for GitHub Release
+      - name: Prepare versioned APKs for GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
         env:
           TAG_NAME: ${{ github.ref_name }}
-        run: cp app/build/outputs/apk/debug/app-debug.apk "ScanLite-${TAG_NAME}.apk"
+        run: |
+          cp app/build/outputs/apk/release/app-arm64-v8a-release.apk "ScanLite-${TAG_NAME}-arm64-v8a.apk"
+          cp app/build/outputs/apk/release/app-armeabi-v7a-release.apk "ScanLite-${TAG_NAME}-armeabi-v7a.apk"
 
       - name: Create GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: ScanLite-${{ github.ref_name }}.apk
+          files: |
+            ScanLite-${{ github.ref_name }}-arm64-v8a.apk
+            ScanLite-${{ github.ref_name }}-armeabi-v7a.apk
           generate_release_notes: true
