@@ -13,8 +13,8 @@ android {
         applicationId = "com.iqbwl.scanlite"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -79,6 +79,9 @@ dependencies {
 
     // Google ML Kit Barcode Scanning
     implementation(libs.mlkit.barcode.scanning)
+
+    // ZXing Core (QR Code generation)
+    implementation(libs.zxing.core)
 
     // Room Database
     implementation(libs.androidx.room.runtime)

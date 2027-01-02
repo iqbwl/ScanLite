@@ -15,8 +15,19 @@ import com.iqbwl.scanlite.util.LanguageManager
  */
 class ScanLiteTileService : TileService() {
 
+    override fun onTileAdded() {
+        super.onTileAdded()
+        QuickSettingsTileTracker.setTileAdded(this, true)
+    }
+
+    override fun onTileRemoved() {
+        super.onTileRemoved()
+        QuickSettingsTileTracker.setTileAdded(this, false)
+    }
+
     override fun onStartListening() {
         super.onStartListening()
+        QuickSettingsTileTracker.setTileAdded(this, true)
         val tile = qsTile ?: return
         val localizedContext = LanguageManager.createLocalizedContext(this)
         tile.label = localizedContext.getString(R.string.qs_tile_label)

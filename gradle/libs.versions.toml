@@ -12,6 +12,7 @@ mlkitBarcode = "17.3.0"
 room = "2.6.1"
 coroutines = "1.9.0"
 concurrentFutures = "1.2.0"
+zxingCore = "3.5.3"
 junit = "4.13.2"
 androidxJunit = "1.2.1"
 espressoCore = "3.6.1"
@@ -43,6 +44,9 @@ androidx-concurrent-futures-ktx = { group = "androidx.concurrent", name = "concu
 
 # Google ML Kit Barcode Scanning
 mlkit-barcode-scanning = { group = "com.google.mlkit", name = "barcode-scanning", version.ref = "mlkitBarcode" }
+
+# ZXing Core (QR Code generation)
+zxing-core = { group = "com.google.zxing", name = "core", version.ref = "zxingCore" }
 
 # Room Database
 androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }

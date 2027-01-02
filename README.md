@@ -7,6 +7,7 @@ A lightweight, free, ad-free, and offline Android QR code & barcode scanner buil
 - **Instant Camera Scanner**: Opens directly into a full-screen CameraX preview with a centered scan guide overlay and animated scan line.
 - **Flashlight & Gallery Scan**: Toggle the device flashlight (torch) directly from the scanner or decode QR codes/barcodes from existing images using Android Photo Picker.
 - **Interactive Result Bottom Sheet**: Displays detected content, barcode format badge, and timestamp with one-tap **Copy Text** and **Open Link** (shown automatically for valid web URLs).
+- **Create QR Code**: Generate QR codes offline for **Text / URL**, **Wi-Fi**, and **Email** with live preview, high-resolution **Save PNG**, and **Share QR**.
 - **Local Scan History (Room)**: Automatically stores scan records on-device with search filtering, detail view, quick copy, per-item delete with **Undo**, and clear-all confirmation.
 - **CSV Export & Share**: Export scan history as RFC-4180 UTF-8 CSV (with BOM for Excel/Google Sheets), either saved directly to device storage or shared via `FileProvider`.
 - **In-App Language Switcher**: Switch instantly between **English** and **Bahasa Indonesia** without restarting the camera.
@@ -24,6 +25,7 @@ A lightweight, free, ad-free, and offline Android QR code & barcode scanner buil
 - **UI**: Jetpack Compose (Material 3) & Navigation Compose
 - **Camera**: AndroidX CameraX (`camera-core`, `camera-camera2`, `camera-lifecycle`, `camera-view`)
 - **Barcode Detection**: Google ML Kit Barcode Scanning (on-device)
+- **QR Code Generation**: ZXing Core (on-device)
 - **Local Storage**: Room Database + KSP
 - **Concurrency**: Kotlin Coroutines & StateFlow
 - **CI/CD**: GitHub Actions (automated unit tests, APK builds, and GitHub Releases)

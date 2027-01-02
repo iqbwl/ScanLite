@@ -3,6 +3,7 @@
 
     <!-- Navigation -->
     <string name="tab_scanner">Scan</string>
+    <string name="tab_create">Buat QR</string>
     <string name="tab_history">Riwayat</string>
 
     <!-- Quick Settings Tile -->
@@ -41,6 +42,31 @@
     <string name="action_close">Tutup</string>
     <string name="copied_to_clipboard">Teks berhasil disalin</string>
     <string name="no_browser_found">Tidak ditemukan aplikasi browser untuk membuka link</string>
+
+    <!-- Create QR Screen -->
+    <string name="create_qr_title">Buat QR Code</string>
+    <string name="create_qr_clear">Bersihkan input</string>
+    <string name="create_qr_preview_desc">Pratinjau QR code yang dibuat</string>
+    <string name="create_qr_placeholder">Masukkan teks, URL, Wi-Fi, atau email untuk membuat QR Code</string>
+    <string name="qr_type_text_url">Teks / URL</string>
+    <string name="qr_type_wifi">Wi-Fi</string>
+    <string name="qr_type_email">Email</string>
+    <string name="qr_input_text_label">Teks atau URL</string>
+    <string name="qr_input_text_hint">https://example.com atau teks bebas…</string>
+    <string name="qr_wifi_ssid_label">Nama Jaringan (SSID)</string>
+    <string name="qr_wifi_password_label">Kata Sandi</string>
+    <string name="qr_wifi_open">Terbuka</string>
+    <string name="qr_email_address_label">Alamat Email</string>
+    <string name="qr_email_subject_label">Subjek (Opsional)</string>
+    <string name="qr_email_body_label">Pesan (Opsional)</string>
+    <string name="action_save_png">Simpan PNG</string>
+    <string name="action_share_qr">Bagikan QR</string>
+    <string name="qr_saved_gallery">QR Code tersimpan di Pictures/ScanLite</string>
+    <string name="qr_saved_device">QR Code berhasil disimpan sebagai PNG</string>
+    <string name="qr_save_failed">Gagal menyimpan gambar QR Code</string>
+    <string name="qr_share_failed">Gagal menyiapkan gambar QR untuk dibagikan</string>
+    <string name="share_qr_subject">QR Code ScanLite</string>
+    <string name="share_qr_chooser">Bagikan QR Code</string>
 
     <!-- History Screen -->
     <string name="history_title">Riwayat Scan</string>
@@ -81,6 +107,7 @@
     <string name="qs_section_title">Pintasan Panel Quick Settings</string>
     <string name="qs_section_desc">Tambahkan ScanLite ke panel toolbar notifikasi agar bisa langsung scan dengan satu ketukan dari layar mana saja.</string>
     <string name="qs_add_tile_button">Tambahkan ke Panel Toolbar</string>
+    <string name="qs_tile_added_status">Sudah di Panel Quick Settings</string>
     <string name="qs_tile_added">ScanLite ditambahkan ke panel Quick Settings</string>
     <string name="qs_tile_already_added">ScanLite sudah terpasang di panel Quick Settings</string>
     <string name="qs_tile_manual_hint">Tarik panel Quick Settings dari atas layar, ketuk ikon Edit (pensil), lalu seret tile ScanLite ke panel aktif.</string>

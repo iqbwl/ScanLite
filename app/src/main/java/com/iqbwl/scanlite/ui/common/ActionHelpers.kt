@@ -13,6 +13,7 @@ import android.os.Build
 import android.provider.Settings
 import androidx.core.content.ContextCompat
 import com.iqbwl.scanlite.R
+import com.iqbwl.scanlite.tile.QuickSettingsTileTracker
 import com.iqbwl.scanlite.tile.ScanLiteTileService
 import com.iqbwl.scanlite.util.UrlValidator
 
@@ -66,6 +67,17 @@ object ActionHelpers {
         context.startActivity(Intent.createChooser(shareIntent, chooserTitle))
     }
 
+    fun shareQrImage(context: Context, localizedContext: Context, pngUri: Uri) {
+        val shareIntent = Intent(Intent.ACTION_SEND).apply {
+            type = "image/png"
+            putExtra(Intent.EXTRA_STREAM, pngUri)
+            putExtra(Intent.EXTRA_SUBJECT, localizedContext.getString(R.string.share_qr_subject))
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        val chooserTitle = localizedContext.getString(R.string.share_qr_chooser)
+        context.startActivity(Intent.createChooser(shareIntent, chooserTitle))
+    }
+
     fun requestAddQuickSettingsTile(
         context: Context,
         localizedContext: Context,
@@ -89,14 +101,19 @@ object ActionHelpers {
             ContextCompat.getMainExecutor(context)
         ) { resultCode ->
             when (resultCode) {
-                StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED ->
+                StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED -> {
+                    QuickSettingsTileTracker.setTileAdded(context, true)
                     onResult(TileAddResult.ADDED)
+                }
 
-                StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED ->
+                StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED -> {
+                    QuickSettingsTileTracker.setTileAdded(context, true)
                     onResult(TileAddResult.ALREADY_ADDED)
+                }
 
-                else ->
+                else -> {
                     onResult(TileAddResult.CANCELLED)
+                }
             }
         }
     }
